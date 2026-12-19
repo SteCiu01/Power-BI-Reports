@@ -33,7 +33,7 @@ I tackled this challenge dividing the workflow in two distinct parts: (a) data e
 
 (a.3) In a Spark Notebook, I made the explanatory analysis and visualizations using Spark SQL and PySpark and, I started to write the report draft, always within the Notebook, using the Markdown options. I first made a tabulation work to aggregate the survey results into summary tables using Spark SQL. After these tables were created, I converted them into pySpark data frames and I visualized them leveraging Python libraries. I finally used the Markdowns to comment the results and to provide recommendations, starting to basically create the final report draft.
 
-Link to the Notebook with all the SQL and Python codes for the visualizations  ->  [here](https://github.com/SteCiu01/Power-BI-Reports/blob/main/Maven-Coffee-Challenge/Maven%20Coffee%20Challenge%20-%20Fabric_Notebook.ipynb)
+Link to the Notebook with all the SQL and Python codes for the visualizations  ->  [here](./Maven%20Coffee%20Challenge%20-%20Fabric_Notebook.ipynb)
 
 (b) The second part of the challenge involved summarizing the key insights and recommendations, in a visually appealing manner. To achieve this, I utilized Power BI to create a simplified and visually appealing version of the report (particularly focusing on the recommended actions for the stakeholders).
 
@@ -59,7 +59,7 @@ Imported the questionnaire results table from the Maven Coffee Challenge Landing
 
 At first, some general transformations have been applied to obtain the *facts_questionnaire_results_PQWork_1_General_ETL.*
 
-M-Code [here](https://github.com/SteCiu01/Power-BI-Reports/blob/main/Maven-Coffee-Challenge/facts_questionnaire_results_PQWork_1_General_ETL_.txt)
+M-Code [here](./facts_questionnaire_results_PQWork_1_General_ETL_.txt)
 
 After this initial operations, this table has been referenced 6 times in order to work separately on each question type (multiple choice, single choice, Y/N, etc...).
 
@@ -69,25 +69,25 @@ First it was necessary to isolate all those questions where the respondents did 
 
 On this purpose the *facts_questionnaire_results_PQWork_MultiAnswer_noResponse* table was created
 
-M-Code [here](https://github.com/SteCiu01/Power-BI-Reports/blob/main/Maven-Coffee-Challenge/facts_questionnaire_results_PQWork_MultiAnswer_noResponse.txt)
+M-Code [here](./facts_questionnaire_results_PQWork_MultiAnswer_noResponse.txt)
 
 After that, in a second referenced table, where the *facts_questionnaire_results_PQWork_MultiAnswer_noResponse* table was merged, the multiple choice questions were made "ready" for analysis.
 
 The resulting table was called *facts_questionnaire_results_PQWork_MultiAnswer.*
 
-M-Code [here](https://github.com/SteCiu01/Power-BI-Reports/blob/main/Maven-Coffee-Challenge/facts_questionnaire_results_PQWork_MultiAnswer.txt)
+M-Code [here](./facts_questionnaire_results_PQWork_MultiAnswer.txt)
 
 Single Choice Questions, Attributes, Y/N Questions and Verbatims
 
 For all these question types , specific transformations were applied in separate tables as follows.
 
-M-Code for *facts_questionnaire_results_PQWork_SingleSelect* table [here](https://github.com/SteCiu01/Power-BI-Reports/blob/main/Maven-Coffee-Challenge/facts_questionnaire_results_PQWork_SingleSelect.txt)
+M-Code for *facts_questionnaire_results_PQWork_SingleSelect* table [here](./facts_questionnaire_results_PQWork_SingleSelect.txt)
 
-M-Code for *facts_questionnaire_results_PQWork_Attributes* table [here](https://github.com/SteCiu01/Power-BI-Reports/blob/main/Maven-Coffee-Challenge/facts_questionnaire_results_PQWork_Attributes.txt)
+M-Code for *facts_questionnaire_results_PQWork_Attributes* table [here](./facts_questionnaire_results_PQWork_Attributes.txt)
 
-M-Code for *facts_questionnaire_results_PQWork_YN_AdditionalQs*  table [here](https://github.com/SteCiu01/Power-BI-Reports/blob/main/Maven-Coffee-Challenge/facts_questionnaire_results_PQWork_YN_AdditionalQs.txt)
+M-Code for *facts_questionnaire_results_PQWork_YN_AdditionalQs*  table [here](./facts_questionnaire_results_PQWork_YN_AdditionalQs.txt)
 
-M-Code for *facts_questionnaire_results_PQWork_Verbatims* table [here](https://github.com/SteCiu01/Power-BI-Reports/blob/main/Maven-Coffee-Challenge/facts_questionnaire_results_PQWork_Verbatims.txt)
+M-Code for *facts_questionnaire_results_PQWork_Verbatims* table [here](./facts_questionnaire_results_PQWork_Verbatims.txt)
 
 The overall goal of all these transformations was to move from a table that had one row per respondent and each column per question, or parts of the same question (for multiple choice questions), to a table that has several rows for each question to each respondent, each row has one possible answer (answer choice) for that question, and the actual answer in the form of 1/0. Where 1 is an option selected by the respondent (true) and 0 is an option not selected by the respondent (false).
 

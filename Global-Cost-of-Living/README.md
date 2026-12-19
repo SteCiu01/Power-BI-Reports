@@ -1,6 +1,6 @@
 # Global Cost of Living Report
 
-<img width="929" height="502" alt="image" src="https://github.com/user-attachments/assets/10276647-97d6-453f-9a63-a6b53ee453e6" />
+<img width="929" height="502" alt="Global Cost of Living Power BI dashboard" src="https://github.com/user-attachments/assets/10276647-97d6-453f-9a63-a6b53ee453e6" />
 
 Interactive Dashboard that allows the end user to explore the World-Wide Cost of Living factors and compare prices between countries and cities.
 
@@ -50,3 +50,5 @@ UX/UI & FORMATTING MEASURES
 The data used to build this work is entirely from Numbeo.com, in accordance with Numbeo data terms of use, cit. from their website (https://www.numbeo.com/common/terms_of_use.jsp) : "Use of Numbeo data is free for personal use, under the term if you use Numbeo data in personal blogging, websites and social media that you have to give appropriate credit, a link back to Numbeo.com"
 
 The original dataset includes four data tables: Country Indexes, City Indexes, Country Values of Cost of Living factors and City Values of Cost of Living factors. I created these four tables extracting the raw data from the Numbeo website. Also, the data model includes several lookup tables that I created using Power Query and Dax, but the FX tables; that I imported using the APIs connection with a free source (https://exchangerate.host/#/)
+
+**Historical note:** This is the exchange-rate setup I used when I built the report in 2023. If you reuse it today, check the provider’s current access requirements and pricing before running the original query.

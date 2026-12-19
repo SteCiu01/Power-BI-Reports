@@ -1,6 +1,6 @@
 # Money Manager Pro
 
-<img width="1147" height="481" alt="image" src="https://github.com/user-attachments/assets/4a1ab692-5488-4fab-aa5b-baf5af23c0aa" />
+<img width="1147" height="481" alt="Money Manager Pro dashboard preview" src="https://github.com/user-attachments/assets/4a1ab692-5488-4fab-aa5b-baf5af23c0aa" />
 <br><br>
 
 Combine your investments and savings accounts and keep track of your overall wealth.
@@ -13,7 +13,7 @@ Power BI tool to track investments performace -> [📊 Live Demo](https://app.po
 
 **Solution:** To address these challenges, I developed a Power Bi tool called "Money Manager Pro." This tool provides a visually explanatory representation of the performance of my investment portfolio in Euro. Furthermore, it allows me to combine the investment and savings accounts, which are denominated in different currencies, to provide a comprehensive overview of my total wealth in Euro.
 
-***Please note: The figures presented in this dashboard are arbitrary and are provided solely as examples. They do not represent the actual value of my investments or the real investments I have made. The purpose of showcasing this tool is purely demonstrative.</u>***
+***Please note: The figures presented in this dashboard are arbitrary and are provided solely as examples. They do not represent the actual value of my investments or the real investments I have made. The purpose of showcasing this tool is purely demonstrative.***
 
 # Tool Development Process
 
@@ -23,7 +23,7 @@ First, I created a Google Sheet with multiple tabs where I can input, comfortabl
 2. Expenses related to financial operations (bank commissions, exchange rate fees, etc.) whenever they occur.
 3. The amount in Polish Zloty of my savings, updating it whenever there are changes.
 
-I opted to use Google Sheets due to its robust built-in tools for retrieving real-time financial data. Additionally, as it is cloud-based, it enables me to schedule data refreshes in Power BI without requiring a gateway.
+I chose Google Sheets for its built-in tools for retrieving financial market data. Additionally, as it is cloud-based, it enables me to schedule data refreshes in Power BI without requiring a gateway.
 
 Next, once the underlying data setup was complete, I imported all the tables from Google Sheets into Power BI desktop. I then proceeded to create the data model, define measures, and develop the interactive tool.
 
@@ -31,20 +31,20 @@ Later, I published the tool to the Power BI service *(Picture 1)*, where it resi
 
 Finally, I developed a Metrics Scorecard in Power Bi Service *(Picture 2)* with the main metrics I am interested in, so that I can easily check them out with my Phone *(Picture 3)*, receiving also notifications related to their variations.
 
-> <img width="828" height="358" alt="image" src="https://github.com/user-attachments/assets/5526f2d0-fd0f-4ee1-8c79-5ec151329b5b" />
+> <img width="828" height="358" alt="Money Manager Pro desktop report" src="https://github.com/user-attachments/assets/5526f2d0-fd0f-4ee1-8c79-5ec151329b5b" />
 *Picture 1: extract of the desktop version of the tool*
 
-> <img width="841" height="375" alt="image" src="https://github.com/user-attachments/assets/ec815862-1a02-4032-9c22-dac7ad87df96" />
+> <img width="841" height="375" alt="Power BI Metrics Scorecard desktop view" src="https://github.com/user-attachments/assets/ec815862-1a02-4032-9c22-dac7ad87df96" />
 *Picture 2: extract of the desktop version of the Metrics Scorecard*
 
-> <img width="844" height="358" alt="image" src="https://github.com/user-attachments/assets/5136722f-0a5d-4acc-8b7c-f25525e3ac54" />
+> <img width="844" height="358" alt="Power BI Metrics Scorecard mobile view" src="https://github.com/user-attachments/assets/5136722f-0a5d-4acc-8b7c-f25525e3ac54" />
 *Picture 3: extract of the mobile version of the Metrics Scorecard* 
 
 # Development deep-dive 1: Google Sheets Automations
 
 As mentioned earlier, Google Sheets is where I input the details of my financial product movements, economic expenses, and changes in savings.
 
-However, in order to obtain the real market value of my investments, it was necessary to automate the retrieval of real-time financial data. This ensures that whenever Power BI refreshes, it seamlessly incorporates the latest market data for investments and the most up-to-date exchange rates.
+To estimate the market value of my investments, I automated the retrieval of market quotes and exchange rates. When Power BI refreshes, it uses the values available in Google Sheets at that time.
 
 To achieve this, I primarily utilized the GOOGLEFINANCE function within Google Sheets. This function retrieves the current market price for a financial product and the latest exchange rates. For example, to retrieve the market price for a stock, I used the following formula:
 
@@ -52,7 +52,7 @@ To achieve this, I primarily utilized the GOOGLEFINANCE function within Google S
 
 In this formula, "TICKER" represents the stock symbol for which I wanted to obtain the market price.
 
-The GOOGLEFINANCE function automatically refreshes itself whenever the stock exchange provides updated data. This ensures that I always have access to the most recent and accurate market information for my investment analysis.
+GOOGLEFINANCE can update quotes automatically, but data may be delayed or unavailable for some instruments. A Power BI refresh doesn’t make the source data more current.
 
 However, there were certain cases in which the GOOGLEFINANCE function was unable to retrieve the market value for specific financial products. In such situations, Google Sheets demonstrated its versatility by providing a solution that combines the IMPORTHTML function with Google Scripts. This combination allows me to extract data from a designated web page, typically the Stock Exchange webpage where the relevant financial products are listed.
 
@@ -60,7 +60,7 @@ The IMPORTHTML function in Google Sheets retrieves specific data from HTML table
 
 `=IMPORTHTML("URL";"TABLE"; INDEX)`
 
-Here, "URL" represents the web page address, "table" specifies the table number or CSS selector, and INDEX denotes the position of the desired data within the table.
+In `IMPORTHTML(url, query, index)`, use `"table"` or `"list"` for `query`. The `index` starts at 1 and identifies the table or list in the page’s HTML.
 
 While the IMPORTHTML function itself is static and does not automatically refresh in the background, I leveraged the capabilities of Google Scripts to automate the refresh process. Below is an example of a custom Google Script that can be used to refresh the IMPORTHTML function at regular intervals:
 
@@ -73,6 +73,8 @@ function getData()
   SpreadsheetApp.getActiveSpreadsheet().getSheetByName("SheetName").getRange('A1').setValue(cellFunction);
 }
 ```
+
+This script is an example, not ready to run as-is. Replace the URL, sheet name, and table index with your own values. If you append a timestamp, add it as a valid URL query parameter. The trigger rewrites the formula; Google Sheets still needs to be able to import the source page.
 
 In this example, the getData function generates a timestamp, constructs a formula to import an HTML table from a URL that includes the timestamp, and then sets the value of cell A1 in the specified sheet of the active spreadsheet to the constructed formula. This allows the script to fetch and display the HTML table data in the selected sheet.
 

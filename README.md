@@ -1,10 +1,10 @@
 # Power BI Reports
 
-<img width="2008" height="497" alt="image" src="https://github.com/user-attachments/assets/000ae8c7-4d09-42bb-9e52-2fde05c03308" />
+<img width="2008" height="497" alt="Power BI Reports portfolio cover" src="https://github.com/user-attachments/assets/000ae8c7-4d09-42bb-9e52-2fde05c03308" />
 
 <hr>
 
-A curated collection of Power BI projects built for data challenges and personal use. Each one pushed me to find creative solutions and stretch Power BI's capabilities — and each one includes the techniques, source code, and guides needed for you to replicate the approach.
+A curated collection of Power BI projects built for data challenges and personal use. Each project pushed me to find creative solutions and stretch what I could do with Power BI. The project pages explain my approach, with code, source files, or live reports where available.
 
 ---
 
